@@ -51,3 +51,20 @@ class TrendsUnits:
     change_percent: float | None
     units_per_day: list[DailyUnits] = field(default_factory=list)
     by_content: list[ContentUnits] = field(default_factory=list)
+
+
+@dataclass(frozen=True)
+class DailyActiveInstalls:
+    date: str
+    active_installs: int
+
+
+@dataclass
+class InstalledAudience:
+    package_name: str
+    date_from: str
+    date_to: str
+    latest_active_installs: int
+    first_active_installs: int
+    change_percent: float | None
+    per_day: list[DailyActiveInstalls] = field(default_factory=list)

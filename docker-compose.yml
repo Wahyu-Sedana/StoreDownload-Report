@@ -7,4 +7,5 @@ services:
       - .env
     volumes:
       - ./AuthKey_Z4N5YXP25D.p8:/app/AuthKey_Z4N5YXP25D.p8:ro
+      - ./play-sa.json:/app/play-sa.json:ro
     restart: unless-stopped

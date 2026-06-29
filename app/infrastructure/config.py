@@ -12,6 +12,13 @@ class AppStoreConfig:
     private_key: str
 
 
+@dataclass(frozen=True)
+class PlayConfig:
+    bucket: str
+    package_name: str
+    service_account_path: str
+
+
 def load_config() -> AppStoreConfig:
     key_path = os.getenv("ASC_KEY_PATH") or "AuthKey_Z4N5YXP25D.p8"
     with open(key_path, "r", encoding="utf-8") as handle:
@@ -22,4 +29,12 @@ def load_config() -> AppStoreConfig:
         issuer_id=os.getenv("ASC_ISSUER_ID", ""),
         vendor_number=os.getenv("ASC_VENDOR_NUMBER", ""),
         private_key=private_key,
+    )
+
+
+def load_play_config() -> PlayConfig:
+    return PlayConfig(
+        bucket=os.getenv("PLAY_BUCKET", ""),
+        package_name=os.getenv("PLAY_PACKAGE_NAME", ""),
+        service_account_path=os.getenv("PLAY_SA_KEY_PATH") or "play-sa.json",
     )

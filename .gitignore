@@ -1,4 +1,5 @@
 *.p8
+play-sa.json
 .env
 
 __pycache__/
